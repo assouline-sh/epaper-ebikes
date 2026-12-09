@@ -1,0 +1,11 @@
+#!/bin/sh
+# Compile a sketch folder and flash it to the board (no system driver needed).
+# Usage: ./upload hello
+set -e
+D="$(cd "$(dirname "$0")" && pwd)"
+SKETCH="${1:?usage: ./upload <sketch-folder>}"
+NAME="$(basename "$SKETCH")"
+FQBN="esp32:esp32:esp32s3:CDCOnBoot=default,FlashSize=8M,PartitionScheme=default_8MB"
+"$D/ac" compile --fqbn "$FQBN" --output-dir "$D/build/$NAME" "$D/$SKETCH"
+"$D/.venv/bin/python" -I "$D/tools/esptool_ch340.py" --chip esp32s3 --port ch340:// \
+  --baud 921600 write-flash 0x0 "$D/build/$NAME/$NAME.ino.merged.bin"

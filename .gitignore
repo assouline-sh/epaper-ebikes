@@ -1,0 +1,12 @@
+build/
+*.bin
+*.elf
+*.map
+.DS_Store
+secrets.h
+__pycache__/
+bin/
+.arduino/
+.venv/
+my_settings.h
+arduino-cli.yaml

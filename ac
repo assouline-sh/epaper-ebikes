@@ -1,0 +1,10 @@
+#!/bin/sh
+# arduino-cli with this project's private tool folders (everything stays in
+# this folder; paths are worked out at run time, so nothing machine-specific
+# is stored in the repo).
+D="$(cd "$(dirname "$0")" && pwd)"
+export ARDUINO_DIRECTORIES_DATA="$D/.arduino/data"
+export ARDUINO_DIRECTORIES_DOWNLOADS="$D/.arduino/staging"
+export ARDUINO_DIRECTORIES_USER="$D/.arduino/user"
+export ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS="https://espressif.github.io/arduino-esp32/package_esp32_index.json"
+exec "$D/bin/arduino-cli" --config-file /dev/null "$@"
